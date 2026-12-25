@@ -1,0 +1,16 @@
+directory: ~/Music
+library: ~/.local/state/mpd-autotag/library.db
+statefile: ~/.local/state/mpd-autotag/beets-state.pickle
+
+# musicbrainz: looks up tags. chroma: identifies files by their sound.
+plugins: musicbrainz chroma
+
+import:
+  # Tag files where they are; never move, copy or rename them.
+  copy: no
+  move: no
+  write: yes
+  # Without a confident match, leave the file untouched.
+  quiet_fallback: skip
+  duplicate_action: skip
+  log: ~/.local/state/mpd-autotag/import.log

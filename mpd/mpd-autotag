@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# Tag new files in the music directory with beets, then update MPD.
+#
+#   mpd-autotag watch   wait for new files and tag them (used by the service)
+#   mpd-autotag scan    tag files that are new since the last scan, once
+#   mpd-autotag all     tag the entire music directory
+set -euo pipefail
+
+here=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
+music=$(realpath "${MUSIC_DIR:-$HOME/Music}")
+state=${XDG_STATE_HOME:-$HOME/.local/state}/mpd-autotag
+settle=${SETTLE_SECONDS:-30}
+export MPD_HOST=${MPD_HOST:-127.0.0.1} MPD_PORT=${MPD_PORT:-6666}
+export BEETSDIR=$here/beets
+
+mkdir -p "$state"
+seen=$state/seen # NUL-separated paths of files already handled
+
+list_music() {
+    find "$music" -type f -regextype posix-extended \
+        -iregex '.*\.(mp3|flac|ogg|oga|opus|m4a|aac|wma|wv|ape|aiff?|wav)' -print0 |
+        LC_ALL=C sort -z
+}
+
+# Without this, an outage would look like "no match" and files would never be retried.
+require_network() {
+    curl -fsS --max-time 20 --retry 2 -o /dev/null https://musicbrainz.org/ || {
+        echo "MusicBrainz is unreachable, will retry later" >&2
+        return 1
+    }
+}
+
+update_mpd() {
+    mpc --quiet update || echo "could not reach MPD at $MPD_HOST:$MPD_PORT" >&2
+}
+
+scan() (
+    flock 9
+    list_music >"$state/current"
+
+    if [[ ! -e $seen ]]; then
+        mv "$state/current" "$seen"
+        echo "First run: existing files left alone. Use 'just tag-all' to tag them."
+        exit 0
+    fi
+
+    mapfile -d '' -t new < <(LC_ALL=C comm -z -13 "$seen" "$state/current")
+    if ((${#new[@]} == 0)); then
+        mv "$state/current" "$seen"
+        exit 0
+    fi
+    echo "${#new[@]} new file(s)"
+    require_network || exit 1
+
+    local -A albums=()
+    local singles=() file dir
+    for file in "${new[@]}"; do
+        dir=${file%/*}
+        # Treat "Album/CD1" as part of "Album".
+        if [[ ${dir##*/} =~ ^([Cc][Dd]|[Dd][Ii][Ss][CcKk])[\ _-]*[0-9]+$ && ${dir%/*} != "$music" ]]; then
+            dir=${dir%/*}
+        fi
+        if [[ $dir == "$music" ]]; then singles+=("$file"); else albums[$dir]=1; fi
+    done
+
+    # 9>&- stops child processes from holding the lock.
+    if ((${#albums[@]})); then beet import -q -- "${!albums[@]}" 9>&- || exit 1; fi
+    if ((${#singles[@]})); then beet import -q -s -- "${singles[@]}" 9>&- || exit 1; fi
+
+    mv "$state/current" "$seen"
+    update_mpd
+) 9>"$state/lock"
+
+tag_all() (
+    flock 9
+    require_network || exit 1
+    list_music >"$state/current"
+    beet import -q -- "$music" 9>&- || exit 1
+    mv "$state/current" "$seen"
+    update_mpd
+) 9>"$state/lock"
+
+watch() {
+    # Not a pipeline: a failed scan must end the script at once so systemd can retry.
+    exec 3< <(exec inotifywait -m -r -q -e close_write -e moved_to -e create --format x "$music")
+    # shellcheck disable=SC2064 # expand the PID now
+    trap "kill $! 2>/dev/null || true" EXIT
+    scan
+    while read -r -u 3 _; do
+        # Wait until the directory is quiet, so half-copied albums are not tagged.
+        while read -r -t "$settle" -u 3 _; do :; done
+        scan
+    done
+    echo "inotifywait stopped" >&2
+    exit 1
+}
+
+case ${1:-} in
+    watch) watch ;;
+    scan) scan ;;
+    all) tag_all ;;
+    *) echo "usage: ${0##*/} watch|scan|all" >&2; exit 2 ;;
+esac

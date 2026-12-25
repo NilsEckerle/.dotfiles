@@ -1,0 +1,13 @@
+[Unit]
+Description=Tag new music and update the MPD library
+After=mpd.service
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=%h/.dotfiles/mpd/mpd-autotag watch
+Restart=on-failure
+RestartSec=5min
+Nice=10
+
+[Install]
+WantedBy=default.target

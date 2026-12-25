@@ -1,0 +1,50 @@
+service := "mpd-autotag.service"
+beets := "BEETSDIR='" + justfile_directory() + "/beets' beet"
+
+# List recipes
+default:
+    @just --list
+
+# Install the Arch packages
+deps:
+    sudo pacman -S --needed beets python-pyacoustid chromaprint inotify-tools mpc curl
+
+# Enable and start the service
+install:
+    systemctl --user link "{{justfile_directory()}}/{{service}}"
+    systemctl --user daemon-reload
+    systemctl --user enable --now {{service}}
+
+# Stop and remove the service
+uninstall:
+    systemctl --user disable --now {{service}}
+
+# Restart after changing the script or config
+restart:
+    systemctl --user daemon-reload
+    systemctl --user restart {{service}}
+
+# Show service status
+status:
+    systemctl --user status {{service}}
+
+# Follow the service log
+logs:
+    journalctl --user -u {{service}} -f
+
+# Tag files added since the last scan
+scan:
+    "{{justfile_directory()}}/mpd-autotag" scan
+
+# Tag the whole library (rewrites tags in existing files)
+tag-all:
+    "{{justfile_directory()}}/mpd-autotag" all
+
+# Tag a file or folder by hand, choosing matches yourself
+tag path:
+    {{beets}} import {{quote(path)}}
+    mpc -p 6666 update
+
+# Show what was skipped for lack of a confident match
+skipped:
+    @grep '^skip' ~/.local/state/mpd-autotag/import.log || echo "nothing skipped"
