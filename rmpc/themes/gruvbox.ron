@@ -89,7 +89,7 @@
                     direction: Horizontal,
                     panes: [
                         (
-                            size: "30",
+                            size: "24",
                             pane: Pane(AlbumArt)
                         ),
                         (
@@ -98,8 +98,28 @@
                                 direction: Vertical,
                                 panes: [
                                     (
-                                        size: "8",
+                                        size: "2",
                                         pane: Pane(Header),
+                                    ),
+                                    (
+                                        size: "1",
+                                        pane: Pane(Property(content: [(kind: Property(Song(Title)), style: (fg: "#fbf1c7", modifiers: "Bold"), default: (kind: Text("No Song"), style: (fg: "#fbf1c7", modifiers: "Bold")))], align: Center, scroll_speed: 1)),
+                                    ),
+                                    (
+                                        size: "1",
+                                        pane: Pane(Property(content: [(kind: Property(Song(Artist)), style: (fg: "#fabd2f", modifiers: "Bold"), default: (kind: Text("Unknown"), style: (fg: "#fabd2f", modifiers: "Bold")))], align: Center, scroll_speed: 1)),
+                                    ),
+                                    (
+                                        size: "1",
+                                        pane: Pane(Property(content: [(kind: Property(Song(Album)), style: (fg: "#ebdbb2"), default: (kind: Text("Unknown Album"), style: (fg: "#ebdbb2")))], align: Center, scroll_speed: 1)),
+                                    ),
+                                    (
+                                        size: "1",
+                                        pane: Pane(Property(content: [(kind: Property(Song(Other("date"))), style: (fg: "#928374"), default: (kind: Text(""))), (kind: Text("  ")), (kind: Property(Song(Other("genre"))), style: (fg: "#928374"), default: (kind: Text("")))], align: Center, scroll_speed: 1)),
+                                    ),
+                                    (
+                                        size: "1",
+                                        pane: Pane(Property(content: [(kind: Text("[ ")), (kind: Property(Status(Elapsed))), (kind: Text(" / ")), (kind: Property(Status(Duration))), (kind: Text(" ]"))], align: Center, scroll_speed: 1)),
                                     ),
                                     (
                                         size: "2",
@@ -150,54 +170,6 @@
                         style: (fg: "#928374")
                     ),
                 ]
-            ),
-            (
-                left: [],
-                center: [],
-                right: [],
-            ),
-            (
-                left: [],
-                center: [
-                    (kind: Property(Song(Title)), style: (fg: "#fbf1c7", modifiers: "Bold"),
-                        default: (kind: Text("No Song"), style: (fg: "#fbf1c7", modifiers: "Bold"))
-                    )
-                ],
-                right: [],
-            ),
-            (
-                left: [],
-                center: [
-                    (kind: Property(Song(Artist)), style: (fg: "#fabd2f", modifiers: "Bold"),
-                        default: (kind: Text("Unknown"), style: (fg: "#fabd2f", modifiers: "Bold"))
-                    ),
-                    (kind: Text(" - "), style: (fg: "#ebdbb2")),
-                    (kind: Property(Song(Album)), style: (fg: "#ebdbb2"),
-                        default: (kind: Text("Unknown Album"), style: (fg: "#ebdbb2"))
-                    )
-                ],
-                right: [],
-            ),
-            (
-                left: [],
-                center: [],
-                right: [],
-            ),
-            (
-                left: [],
-                center: [
-                    (kind: Text("[ "), style: (fg: "#ebdbb2")),
-                    (kind: Property(Status(Elapsed)), style: (fg: "#ebdbb2")),
-                    (kind: Text(" / "), style: (fg: "#ebdbb2")),
-                    (kind: Property(Status(Duration)), style: (fg: "#ebdbb2")),
-                    (kind: Text(" ]"), style: (fg: "#ebdbb2")),
-                ],
-                right: [],
-            ),
-            (
-                left: [],
-                center: [],
-                right: [],
             ),
         ],
     ),

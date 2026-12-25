@@ -36,13 +36,13 @@
             ".":       VolumeUp,
             "<Tab>":   NextTab,
             "<S-Tab>": PreviousTab,
-            "1":       SwitchToTab("Queue"),
-            "2":       SwitchToTab("Directories"),
-            "3":       SwitchToTab("Artists"),
-            "4":       SwitchToTab("Album Artists"),
-            "5":       SwitchToTab("Albums"),
-            "6":       SwitchToTab("Playlists"),
-            "7":       SwitchToTab("Search"),
+            "1":       SwitchToTab("1 Queue"),
+            "2":       SwitchToTab("2 Directories"),
+            "3":       SwitchToTab("3 Artists"),
+            "4":       SwitchToTab("4 Album Artists"),
+            "5":       SwitchToTab("5 Albums"),
+            "6":       SwitchToTab("6 Playlists"),
+            "7":       SwitchToTab("7 Search"),
             "q":       Quit,
             ">":       NextTrack,
             "p":       TogglePause,
@@ -53,7 +53,7 @@
             "c":       ToggleConsume,
             "v":       ToggleSingle,
             "b":       SeekBack,
-            "~":       ShowHelp,
+            "?":       ShowHelp,
             "u":       Update,
             "U":       Rescan,
             "I":       ShowCurrentSongInfo,
@@ -128,33 +128,74 @@
     ),
     tabs: [
         (
-            name: "Queue",
-            pane: Pane(Queue)
+            name: "1 Queue",
+            pane: Split(
+                direction: Vertical,
+                panes: [
+                    (size: "100%", pane: Pane(Queue)),
+                    (size: "1", pane: Pane(Property(content: [(kind: Text("j/k move  </> track  ,/. vol  p pause  ? help  |  Enter play  d delete"), style: (fg: "#928374"))], align: Left, scroll_speed: 1))),
+                ],
+            ),
         ),
         (
-            name: "Directories",
-            pane: Pane(Directories),
+            name: "2 Directories",
+            pane: Split(
+                direction: Vertical,
+                panes: [
+                    (size: "100%", pane: Pane(Directories)),
+                    (size: "1", pane: Pane(Property(content: [(kind: Text("j/k move  </> track  ,/. vol  p pause  ? help  |  Space mark  a add"), style: (fg: "#928374"))], align: Left, scroll_speed: 1))),
+                ],
+            ),
         ),
         (
-            name: "Artists",
-            pane: Pane(Artists),
+            name: "3 Artists",
+            pane: Split(
+                direction: Vertical,
+                panes: [
+                    (size: "100%", pane: Pane(Artists)),
+                    (size: "1", pane: Pane(Property(content: [(kind: Text("j/k move  </> track  ,/. vol  p pause  ? help  |  Space mark  a add"), style: (fg: "#928374"))], align: Left, scroll_speed: 1))),
+                ],
+            ),
         ),
         (
-            name: "Album Artists",
-            pane: Pane(AlbumArtists),
+            name: "4 Album Artists",
+            pane: Split(
+                direction: Vertical,
+                panes: [
+                    (size: "100%", pane: Pane(AlbumArtists)),
+                    (size: "1", pane: Pane(Property(content: [(kind: Text("j/k move  </> track  ,/. vol  p pause  ? help  |  Space mark  a add"), style: (fg: "#928374"))], align: Left, scroll_speed: 1))),
+                ],
+            ),
         ),
         (
-            name: "Albums",
-            pane: Pane(Albums),
+            name: "5 Albums",
+            pane: Split(
+                direction: Vertical,
+                panes: [
+                    (size: "100%", pane: Pane(Albums)),
+                    (size: "1", pane: Pane(Property(content: [(kind: Text("j/k move  </> track  ,/. vol  p pause  ? help  |  Space mark  a add"), style: (fg: "#928374"))], align: Left, scroll_speed: 1))),
+                ],
+            ),
         ),
         (
-            name: "Playlists",
-            pane: Pane(Playlists),
+            name: "6 Playlists",
+            pane: Split(
+                direction: Vertical,
+                panes: [
+                    (size: "100%", pane: Pane(Playlists)),
+                    (size: "1", pane: Pane(Property(content: [(kind: Text("j/k move  </> track  ,/. vol  p pause  ? help  |  Space mark  a add"), style: (fg: "#928374"))], align: Left, scroll_speed: 1))),
+                ],
+            ),
         ),
         (
-            name: "Search",
-            pane: Pane(Search),
+            name: "7 Search",
+            pane: Split(
+                direction: Vertical,
+                panes: [
+                    (size: "100%", pane: Pane(Search)),
+                    (size: "1", pane: Pane(Property(content: [(kind: Text("j/k move  </> track  ,/. vol  p pause  ? help  |  / search  Space mark  a add"), style: (fg: "#928374"))], align: Left, scroll_speed: 1))),
+                ],
+            ),
         ),
     ],
 )
-
