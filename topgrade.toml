@@ -134,6 +134,7 @@ disable = ["firmware"]
 
 # Commands to run after anything
 [post_commands]
+"Timeshift prune" = '''sudo timeshift --list | awk '$4 == "O" && $5 == "pre-topgrade" {print $3}' | sort -r | tail -n +4 | xargs -r -I{} sudo timeshift --delete --snapshot {}'''
 # "Emacs Snapshot" = "rm -rf ~/.emacs.d/elpa.bak && cp -rl ~/.emacs.d/elpa ~/.emacs.d/elpa.bak"
 
 
