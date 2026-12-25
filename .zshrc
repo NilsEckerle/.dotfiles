@@ -244,3 +244,7 @@ export PATH="$PATH:/home/nils/.local/bin"
 ## [/Completion]
 
 alias rss=newsboat
+export PATH="$HOME/development/flutter/bin:$PATH"
+export CHROME_EXECUTABLE=/usr/bin/chromium
+export PATH="$HOME/.cargo/bin:$PATH"
+eval "$(direnv hook bash)"
