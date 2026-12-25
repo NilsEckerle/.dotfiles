@@ -1,4 +1,4 @@
-@import "gruvbox.css"; 
+@import "gruvbox.css";
 
 * {
     font-family: "FontAwesome", "JetBrainsMono Nerd Font";
@@ -66,9 +66,11 @@ button:hover {
 #mode,
 #keyboard,
 #custom-mail,
+#custom-notiflog,
 #custom-uxplay,
 #custom-nightlight,
 #custom-idleinhibit,
+#custom-tomat,
 #cpu,
 #custom-gpu,
 #custom-vram,
@@ -214,4 +216,66 @@ button:hover {
 #custom-tor.tor-off {
     color: @overlay1;
     border-bottom: 2px solid @overlay1;
+}
+
+#custom-notiflog {
+  color: @overlay1;
+  border-bottom: 2px solid @overlay1;
+  margin-right: 12px;
+}
+
+#custom-notiflog:hover {
+  background: inherit;
+  border-top: 2px solid @mauve;
+  border-bottom: none;
+}
+
+/* ── Tomat (pomodoro) ───────────────────────────────────────────────────────
+   Same underline style as the other modules; colour shows the phase.
+   *-paused states are dimmed. */
+
+#custom-tomat {
+    color: @overlay1;
+    border-bottom: 2px solid @overlay1;
+}
+
+#custom-tomat:hover {
+    background: inherit;
+    border-top: 2px solid @mauve;
+    border-bottom: none;
+}
+
+#custom-tomat.work {
+    color: #f38ba8;  /* red */
+    border-bottom: 2px solid #f38ba8;
+}
+
+#custom-tomat.work-paused {
+    color: #a05a6b;  /* dimmed red */
+    border-bottom: 2px solid #a05a6b;
+}
+
+#custom-tomat.break {
+    color: #a6e3a1;  /* green */
+    border-bottom: 2px solid #a6e3a1;
+}
+
+#custom-tomat.break-paused {
+    color: #6c8f69;  /* dimmed green */
+    border-bottom: 2px solid #6c8f69;
+}
+
+#custom-tomat.long-break {
+    color: #89b4fa;  /* blue */
+    border-bottom: 2px solid #89b4fa;
+}
+
+#custom-tomat.long-break-paused {
+    color: #5f7aa8;  /* dimmed blue */
+    border-bottom: 2px solid #5f7aa8;
+}
+
+#custom-tomat.disconnected {
+    color: @overlay0;
+    border-bottom: 2px solid @overlay0;
 }

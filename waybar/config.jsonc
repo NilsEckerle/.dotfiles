@@ -6,8 +6,8 @@
   "modules-left": [ "hyprland/workspaces" ],
   "modules-center": [],
   "modules-right": [ "cpu", "memory", "custom/gpu", "custom/vram", "battery", "pulseaudio",
-                     "clock", "custom/mail", "custom/uxplay", "custom/idleinhibit",
-                     "custom/nightlight", "tray" ],
+    "custom/tomat", "custom/mail", "custom/uxplay", "custom/idleinhibit",
+    "custom/nightlight", "tray", "clock", "custom/notiflog" ],
 
   // Modules configuration
   "battery": {
@@ -22,12 +22,14 @@
     "format-plugged": "  {capacity}%",
     "format-alt": "{icon}  {time}",
     "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
-},
+  },
+
   "clock": {
     // "timezone": "America/New_York",
     "format": "{:%Y-%m-%d - %H:%M}",
     "on-click": "firefox --new-window \"https://calendar.proton.me/\""
   },
+
   "pulseaudio": {
     "format": "{icon}{volume}%",
     "format-muted": "",
@@ -38,12 +40,14 @@
     "on-click-right": "kitty sh -c 'tmux new-session rmpc'"
 
   },
+
   "hyprland/workspaces": {
     "disable-scroll": true,
     "warp-on-scroll": false,
     "format": "{name}",
     "format-icons": {}
   },
+
   "tray": {
     "icon-size": 21,
     "spacing": 1
@@ -52,6 +56,7 @@
     //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
     // }
   },
+
   "cpu": {
     "format": "CPU:{usage}%",
     "tooltip": true,
@@ -59,6 +64,7 @@
     "class": "cpu",
     "on-click": "kitty htop -s PERCENT_CPU"
   },
+
   "memory": {
     "format": "RAM:{}%",
     "tooltip": true,
@@ -66,6 +72,7 @@
     "class": "memory",
     "on-click": "kitty htop -s PERCENT_MEM"
   },
+
   "keyboard-status": {
     "format": " {name}",
     "format-alt": " {variant}",
@@ -97,7 +104,7 @@
     "tooltip-format": "GPU ussage in percent",
     "exec": "~/scripts/gpu_ussage.sh",
     "interval": 2,
-    "on-click": "kitty radeontop -b 3"
+    "on-click": "kitty watch -n 1 nvidia-smi"
   },
   "custom/vram": {
     "format": "VRAM:{}%",
@@ -125,5 +132,25 @@
       "on-click-right": "~/scripts/game_tools/idle-inhibit-toggle.sh toggle",
       "signal": 9,
       "tooltip": false
+  },
+  "custom/notiflog": {
+    "format": "󰂚",
+    "tooltip": true,
+    "tooltip-format": "Notification log",
+    "on-click": "~/scripts/dunst-log.sh"
+  },
+
+  "custom/tomat": {
+    "exec": "tomat status -f '{time}' | jq -c '.text |= gsub(\"[^0-9:]\"; \"\")'",
+    "interval": 1,
+    "return-type": "json",
+    "format": "\uf017 {text}",
+    "tooltip": true,
+    "on-click": "tomat toggle",
+    "on-click-right": "~/.config/waybar/scripts/tomat-menu.sh",
+    "on-click-middle": "tomat start",
+    "on-scroll-up": "tomat skip",
+    "on-scroll-down": "tomat stop"
   }
+
 }
